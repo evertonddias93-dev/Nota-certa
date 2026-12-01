@@ -1,0 +1,22 @@
+NOTA CERTA - PROFESSOR EVERTON DIAS
+
+REGRA IMPLEMENTADA:
+- Média global >= 6,0: aprovado diretamente.
+- Média global < 6,0: realiza prova final.
+- Nota mínima necessária na prova final = (50 - 6 x média global) / 4.
+- A nota informada na prova final é comparada com a nota mínima calculada.
+- Se a nota da prova final for igual ou superior à necessária, aprovado.
+
+O aplicativo informa quando a nota necessária ultrapassa 10,0.
+
+COMO TESTAR:
+Abra index.html em um navegador.
+
+COMO INSTALAR:
+A instalação PWA exige hospedagem HTTPS (por exemplo, GitHub Pages).
+Publique index.html, manifest.json, sw.js e icon.svg na raiz do repositório.
+Ative Settings > Pages > Deploy from a branch > main > /(root).
+Abra o endereço HTTPS e use o menu do navegador para instalar/adicionar à tela inicial.
+
+OBSERVAÇÃO:
+Confirme se a regra e o tratamento de arredondamento correspondem ao regimento escolar antes do uso oficial.
