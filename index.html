@@ -154,6 +154,7 @@
 
     if (annual.value.trim() === '' || !Number.isFinite(a) || a < 0 || a > 10) {
       finalArea.hidden = true;
+      exam.value = '';
       show('failed',
         '<div class="status">Confira a média global</div>' +
         '<p>Digite um valor entre 0,0 e 10,0.</p>');
@@ -202,14 +203,15 @@
 
     const e = Number(String(exam.value).replace(',', '.'));
 
-    if (!Number.isFinite(e) || e < 0 || e > 10) {
+    if (exam.value.trim() === '' || !Number.isFinite(e) || e < 0 || e > 10) {
       show('failed',
         '<div class="status">Confira a nota da prova final</div>' +
         '<p>Digite um valor entre 0,0 e 10,0.</p>');
       return;
     }
 
-    if (e >= neededExact - 1e-10) {
+    // Compara com a nota mínima arredondada para cima
+    if (e >= needed - 1e-10) {
       show('approved',
         '<div class="status">✓ APROVADO APÓS PROVA FINAL</div>' +
         '<p>Média global: <b>' + fmt(a) + '</b></p>' +
