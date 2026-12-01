@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -9,26 +10,67 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>Nota Certa | Prof. Everton Dias</title>
   <style>
-    :root { color-scheme: light; --blue:#123b70; --blue2:#1d5ca5; --bg:#f3f6fb; --ink:#17243a; --muted:#62718a; }
+    :root {
+      color-scheme: light;
+      --blue:#123b70;
+      --blue2:#1d5ca5;
+      --bg:#f3f6fb;
+      --ink:#17243a;
+      --muted:#62718a;
+    }
     * { box-sizing:border-box }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
-    header { background:linear-gradient(135deg,var(--blue),var(--blue2)); color:white; padding:28px 18px 34px; }
+    body {
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    header {
+      background:linear-gradient(135deg,var(--blue),var(--blue2));
+      color:white;
+      padding:28px 18px 34px;
+    }
     .wrap { width:min(720px,100% - 28px); margin:auto; }
     .brand { font-size:12px; letter-spacing:.13em; opacity:.88; font-weight:700; }
     h1 { margin:8px 0 4px; font-size:clamp(28px,6vw,38px); }
     header p { margin:0; opacity:.88; }
     main { margin:-18px auto 36px; }
-    .card { background:white; border-radius:20px; padding:22px; box-shadow:0 12px 35px #18365b14; margin-bottom:16px; }
+    .card {
+      background:white;
+      border-radius:20px;
+      padding:22px;
+      box-shadow:0 12px 35px #18365b14;
+      margin-bottom:16px;
+    }
     h2 { margin:0 0 16px; font-size:19px; }
     label { display:block; font-weight:650; margin:14px 0 7px; }
-    input { width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:14px; font-size:18px; outline:none; }
-    input:focus { border-color:var(--blue2); box-shadow:0 0 0 3px #1d5ca51c; }
+    input {
+      width:100%;
+      border:1px solid #cbd5e1;
+      border-radius:12px;
+      padding:14px;
+      font-size:18px;
+      outline:none;
+    }
+    input:focus { border-color:var(--blue2); }
     .hint { color:var(--muted); font-size:13px; margin-top:6px; }
     .buttons { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
-    button { border:0; border-radius:12px; padding:13px 17px; font-weight:700; font-size:15px; cursor:pointer; }
+    button {
+      border:0;
+      border-radius:12px;
+      padding:13px 17px;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+    }
     .primary { background:var(--blue); color:white; flex:1; }
     .secondary { background:#e8eef7; color:var(--blue); }
-    .result { border-radius:16px; padding:18px; margin-top:18px; display:none; }
+    .result {
+      border-radius:16px;
+      padding:18px;
+      margin-top:18px;
+      display:none;
+    }
     .result.show { display:block; }
     .approved { background:#e8f7ee; color:#17643a; }
     .final { background:#fff4df; color:#80520a; }
@@ -36,12 +78,16 @@
     .status { font-size:23px; font-weight:800; margin-bottom:8px; }
     .big { font-size:34px; font-weight:850; line-height:1.2; margin:6px 0; }
     .result p { margin:5px 0; }
-    .rule { font-size:13px; color:var(--muted); line-height:1.55; }
+    .rule { font-size:13px; color:var(--muted); line-height:1.7; }
     footer { text-align:center; color:var(--muted); font-size:12px; padding:0 16px 28px; }
-    @media (max-width:480px) { .card { padding:18px; } .buttons button { width:100%; } }
+    @media (max-width:480px) {
+      .card { padding:18px; }
+      .buttons button { width:100%; }
+    }
   </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
     <div class="brand">PROFESSOR EVERTON DIAS · MATEMÁTICA</div>
@@ -49,84 +95,149 @@
     <p>Calculadora de aprovação e prova final</p>
   </div>
 </header>
+
 <main class="wrap">
   <section class="card">
     <h2>Calcular situação do estudante</h2>
-    <label for="annual">Média anual (0 a 10)</label>
-    <input id="annual" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Ex.: 5,5">
-    <div class="hint">Informe a média anual do estudante.</div>
+
+    <label for="annual">Média global (0 a 10)</label>
+    <input id="annual" type="number" min="0" max="10"
+      step="0.1" inputmode="decimal" placeholder="Ex.: 5,5">
+
+    <div class="hint">Informe a média global do estudante.</div>
+
     <div id="finalArea" hidden>
       <label for="exam">Nota da prova final (0 a 10)</label>
-      <input id="exam" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Ex.: 4,5">
-      <div class="hint">Preencha se quiser simular ou registrar a nota da prova final.</div>
+      <input id="exam" type="number" min="0" max="10"
+        step="0.1" inputmode="decimal" placeholder="Ex.: 8,8">
+      <div class="hint">Preencha para verificar a aprovação após a prova final.</div>
     </div>
+
     <div class="buttons">
       <button class="primary" id="calculate">Calcular</button>
       <button class="secondary" id="clear">Limpar</button>
     </div>
+
     <div id="result" class="result" aria-live="polite"></div>
   </section>
+
   <section class="card">
     <h2>Regra de aprovação</h2>
     <p class="rule">
-      • Média anual igual ou superior a <b>6,0</b>: aprovado diretamente.<br>
-      • Média anual inferior a <b>6,0</b>: realiza prova final.<br>
-      • Nota necessária na prova final = (50 − 6 × média global) ÷ 4.<br>
-      • A nota calculada é a mínima necessária para aprovação após a prova final.
+      • Média global igual ou superior a 6,0: aprovado diretamente.<br>
+      • Média global inferior a 2,5: sem direito à prova final.<br>
+      • Média global entre 2,5 e abaixo de 6,0: realiza prova final.<br>
+      • Nota necessária = (50 − 6 × média global) ÷ 4.<br>
+      • A nota mínima é arredondada para cima em décimos.
     </p>
   </section>
 </main>
+
 <footer>Nota Certa · Professor Everton Dias</footer>
+
 <script>
   const annual = document.getElementById('annual');
   const exam = document.getElementById('exam');
   const finalArea = document.getElementById('finalArea');
   const result = document.getElementById('result');
+
   const fmt = n => n.toFixed(1).replace('.', ',');
+  const fmtExact = n => n.toFixed(2).replace('.', ',');
+
   function show(type, html) {
     result.className = 'result show ' + type;
     result.innerHTML = html;
   }
+
   document.getElementById('calculate').addEventListener('click', () => {
     const a = Number(String(annual.value).replace(',', '.'));
+
     if (annual.value.trim() === '' || !Number.isFinite(a) || a < 0 || a > 10) {
-      show('failed', '<div class="status">Confira a média anual</div><p>Digite um valor entre 0,0 e 10,0.</p>');
       finalArea.hidden = true;
+      show('failed',
+        '<div class="status">Confira a média global</div>' +
+        '<p>Digite um valor entre 0,0 e 10,0.</p>');
       return;
     }
+
+    // REGRA 1: abaixo de 2,5 não tem direito à prova final
+    if (a < 2.5) {
+      finalArea.hidden = true;
+      exam.value = '';
+      show('failed',
+        '<div class="status">✕ SEM DIREITO À PROVA FINAL</div>' +
+        '<p>Média global: <b>' + fmt(a) + '</b></p>' +
+        '<p>É necessário ter média global igual ou superior a 2,5 para realizar a prova final.</p>');
+      return;
+    }
+
+    // REGRA 2: média 6,0 ou superior = aprovado
     if (a >= 6) {
       finalArea.hidden = true;
-      show('approved', '<div class="status">✓ APROVADO</div><p>Média anual: <b>' + fmt(a) + '</b></p><p>O estudante atingiu a média para aprovação direta.</p>');
+      exam.value = '';
+      show('approved',
+        '<div class="status">✓ APROVADO</div>' +
+        '<p>Média global: <b>' + fmt(a) + '</b></p>' +
+        '<p>O estudante atingiu a média para aprovação direta.</p>');
       return;
     }
+
+    // REGRA 3: cálculo da nota necessária na prova final
     finalArea.hidden = false;
-    const needed = (50 - 6 * a) / 4;
+
+    const neededExact = (50 - 6 * a) / 4;
+
+    // Arredonda para cima em décimos
+    const needed = Math.ceil((neededExact - 1e-10) * 10) / 10;
+
     if (exam.value.trim() === '') {
-      if (needed > 10) {
-        show('failed', '<div class="status">NOTA NECESSÁRIA ACIMA DO LIMITE</div><p>Média global: <b>' + fmt(a) + '</b></p><p>Pela fórmula informada, seriam necessários <b>' + fmt(needed) + '</b> pontos na prova final, acima do máximo de 10,0.</p>');
-      } else {
-        show('final', '<div class="status">⚠ PROVA FINAL</div><p>Média global: <b>' + fmt(a) + '</b></p><p>Nota mínima necessária na prova final:</p><div class="big">' + fmt(needed) + '</div><p>Cálculo: (50 − 6 × ' + fmt(a) + ') ÷ 4.</p>');
-      }
+      show('final',
+        '<div class="status">⚠ PROVA FINAL</div>' +
+        '<p>Média global: <b>' + fmt(a) + '</b></p>' +
+        '<p>Nota mínima necessária:</p>' +
+        '<div class="big">' + fmt(needed) + '</div>' +
+        '<p>Cálculo exato: (50 − 6 × ' + fmt(a) + ') ÷ 4 = ' + fmtExact(neededExact) + '.</p>');
       return;
     }
+
     const e = Number(String(exam.value).replace(',', '.'));
+
     if (!Number.isFinite(e) || e < 0 || e > 10) {
-      show('failed', '<div class="status">Confira a nota da prova final</div><p>Digite um valor entre 0,0 e 10,0.</p>');
+      show('failed',
+        '<div class="status">Confira a nota da prova final</div>' +
+        '<p>Digite um valor entre 0,0 e 10,0.</p>');
       return;
     }
-    if (e >= needed) {
-      show('approved', '<div class="status">✓ APROVADO APÓS PROVA FINAL</div><p>Média global: <b>' + fmt(a) + '</b></p><p>Prova final: <b>' + fmt(e) + '</b></p><p>Nota mínima exigida: <b>' + fmt(needed) + '</b></p>');
+
+    if (e >= neededExact - 1e-10) {
+      show('approved',
+        '<div class="status">✓ APROVADO APÓS PROVA FINAL</div>' +
+        '<p>Média global: <b>' + fmt(a) + '</b></p>' +
+        '<p>Nota da prova final: <b>' + fmt(e) + '</b></p>' +
+        '<p>Nota mínima exigida: <b>' + fmt(needed) + '</b></p>');
     } else {
-      show('failed', '<div class="status">✕ NÃO ATINGIU A NOTA NECESSÁRIA</div><p>Média global: <b>' + fmt(a) + '</b></p><p>Prova final: <b>' + fmt(e) + '</b></p><p>Nota mínima exigida: <b>' + fmt(needed) + '</b></p><p>Faltaram ' + fmt(needed - e) + ' ponto(s).</p>');
+      show('failed',
+        '<div class="status">✕ NÃO ATINGIU A NOTA NECESSÁRIA</div>' +
+        '<p>Média global: <b>' + fmt(a) + '</b></p>' +
+        '<p>Nota da prova final: <b>' + fmt(e) + '</b></p>' +
+        '<p>Nota mínima exigida: <b>' + fmt(needed) + '</b></p>' +
+        '<p>Faltaram ' + fmt(needed - e) + ' ponto(s).</p>');
     }
   });
+
   document.getElementById('clear').addEventListener('click', () => {
-    annual.value = ''; exam.value = ''; finalArea.hidden = true;
-    result.className = 'result'; result.innerHTML = '';
+    annual.value = '';
+    exam.value = '';
+    finalArea.hidden = true;
+    result.className = 'result';
+    result.innerHTML = '';
     annual.focus();
   });
+
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
 </script>
 </body>
